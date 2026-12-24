@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 417 236 63" width="236" height="63">
+<defs><clipPath id="inside"><polygon points="166.00000,420 200.64102,478.5 131.35898,478.5"/><polygon points="48.00000,477 13.35898,418.5 82.64101,418.5"/><polygon points="127.00000,477 92.35898,418.5 161.64102,418.5"/><polygon points="8.00000,420 42.64102,478.5 -26.64102,478.5"/><polygon points="245.00000,420 279.64102,478.5 210.35898,478.5"/><polygon points="206.00000,477 171.35898,418.5 240.64102,418.5"/><polygon points="87.00000,420 121.64102,478.5 52.35898,478.5"/></clipPath></defs>
+<g fill="none" stroke="#FFC751" clip-path="url(#inside)">
+<polygon points="166.00000,420 200.64102,478.5 131.35898,478.5" stroke-width="1"/>
+<polygon points="48.00000,477 13.35898,418.5 82.64101,418.5" stroke-width="1"/>
+<polygon points="127.00000,477 92.35898,418.5 161.64102,418.5" stroke-width="1"/>
+<polygon points="8.00000,420 42.64102,478.5 -26.64102,478.5" stroke-width="1"/>
+<polygon points="245.00000,420 279.64102,478.5 210.35898,478.5" stroke-width="1"/>
+<polygon points="206.00000,477 171.35898,418.5 240.64102,418.5" stroke-width="2"/>
+<polygon points="87.00000,420 121.64102,478.5 52.35898,478.5" stroke-width="2"/>
+</g></svg>

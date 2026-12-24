@@ -1,0 +1,5 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" stroke="#FFC751" stroke-width="4.4" fill="none">
+ <g id="arrow"><path d="M15 7.3A19 19 0 0 1 40 14m-10.5-.8 11 1.8 1.8-11"/></g>
+ <use xlink:href="#arrow" transform="rotate(120 24 24)"/>
+ <use xlink:href="#arrow" transform="rotate(240 24 24)"/>
+</svg>
