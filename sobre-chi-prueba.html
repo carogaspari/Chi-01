@@ -18,8 +18,10 @@
 #preguntas .faq-ready .faq-a>div{overflow:hidden;min-height:0}
 #preguntas .faq-ready .open .faq-a{grid-template-rows:1fr}
 </style><style>
-hr.rs{position:absolute;border:0;margin:0;padding:0;height:0;opacity:0}
-.about .care-icon{object-fit:cover;object-position:left center}
+hr.rs{border:0;margin:0;padding:0;height:1px;background:transparent}
+.about .care-icon{float:none}
+.hero .wrap{display:flex;flex-direction:column;align-items:flex-start}
+.hero .hero-location{order:-1}
 </style></head><body class="about has-photo-hero"><div class="navigation-backdrop" aria-hidden="true"></div><header class="topbar"><a class="logo" href="./index.html" aria-label="CHI · Inicio"><img class="chi-symbol" src="./assets/img/chi-symbol.svg" alt=""><img data-img="logo" src="./assets/img/logo.svg" alt="CHI"></a><button class="menutoggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button><nav class="menu" id="mobile-menu" aria-label="Navegación principal" aria-hidden="true" inert>
 <a href="./sobre-chi.html" aria-current="page">Sobre Chi</a>
 <a href="./experiencias.html">Experiencias</a>
@@ -30,8 +32,8 @@ hr.rs{position:absolute;border:0;margin:0;padding:0;height:0;opacity:0}
 <a href="./galeria.html">Galería</a><a href="./contacto.html">Contacto</a><button class="nav-reserve" id="nav-reserve" type="button" aria-haspopup="dialog" aria-controls="chi-quick-booking"><svg class="qb-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="1"></rect><path d="M8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2m4 0h2"></path></svg><span>RESERVAR AHORA</span></button></nav></header>
 <main class="page-content">
 <section class="hero"><img src="./assets/img/river.webp" alt="El río entre las dos orillas arboladas del Delta" fetchpriority="high">
-<div class="wrap"><span class="eyebrow hero-location">Delta de Tigre · Buenos Aires</span>
-<h1>Centro Holístico Infinito</h1></div></section>
+<div class="wrap"><h1>Centro Holístico Infinito</h1>
+<span class="eyebrow hero-location">Delta de Tigre · Buenos Aires</span></div></section>
 <div class="wrap chi-profile">
 <div role="group" aria-labelledby="que-es-chi" class="chi-tile">
 <div class="chi-info">
@@ -75,11 +77,11 @@ hr.rs{position:absolute;border:0;margin:0;padding:0;height:0;opacity:0}
 <hr class="rs"><section class="section" id="sustentabilidad"><div class="wrap">
 <span class="eyebrow section-eyebrow">SUSTENTABILIDAD</span><h2>Nuestro compromiso con el Delta</h2>
 <p class="quiet">Vivir en el humedal nos invita a prestar atención a lo que usamos cada día. En Chi, el cuidado del entorno empieza por cómo construimos, de dónde viene el agua y qué hacemos con los residuos.</p>
-<div class="care"><div><img class="care-icon" src="./assets/img/chi-dia-ancho.png" alt="" width="700" height="96"><h3>Energía solar</h3><p>Los paneles solares generan la electricidad que usamos en Chi y las baterías la almacenan para la noche. Un tanque solar calienta el agua de las duchas.</p></div>
-<div><img class="care-icon" src="./assets/img/chi-agua-ancho.svg" alt="" width="700" height="96"><h3>Agua de lluvia y de río</h3><p>Recolectamos agua de lluvia y del río, la filtramos y la dejamos decantar en tanques. Para beber y cocinar usamos agua potable que traemos del continente.</p></div>
-<div><img class="care-icon" src="./assets/img/chi-bano-seco-ancho.svg" alt="" width="700" height="96"><h3>Baño seco</h3><p>En Chi contamos con un baño seco para compostaje.</p></div>
-<div><img class="care-icon" src="./assets/img/chi-residuos-ancho.svg" alt="" width="700" height="96"><h3>Residuos y compost</h3><p>Separamos los materiales reciclables y llevamos los restos orgánicos a la compostera. Te invitamos a volver al continente con los residuos que generes durante tu visita.</p></div>
-<div><img class="care-icon" src="./assets/img/chi-frecuencia-ancho.png" alt="" width="700" height="96"><h3>Construcción sustentable</h3><p>Construimos los domos en armonía con el entorno del humedal. Sus ventanas triangulares dejan entrar la luz natural durante el día.</p></div></div>
+<div class="care"><div><img class="care-icon" src="./assets/img/chi-dia.png" alt="" width="48" height="48" align="left"><h3>Energía solar</h3><p>Los paneles solares generan la electricidad que usamos en Chi y las baterías la almacenan para la noche. Un tanque solar calienta el agua de las duchas.</p></div>
+<div><img class="care-icon" src="./assets/img/chi-agua.svg" alt="" width="48" height="48" align="left"><h3>Agua de lluvia y de río</h3><p>Recolectamos agua de lluvia y del río, la filtramos y la dejamos decantar en tanques. Para beber y cocinar usamos agua potable que traemos del continente.</p></div>
+<div><img class="care-icon" src="./assets/img/chi-bano-seco.svg" alt="" width="48" height="48" align="left"><h3>Baño seco</h3><p>En Chi contamos con un baño seco para compostaje.</p></div>
+<div><img class="care-icon" src="./assets/img/chi-residuos.svg" alt="" width="48" height="48" align="left"><h3>Residuos y compost</h3><p>Separamos los materiales reciclables y llevamos los restos orgánicos a la compostera. Te invitamos a volver al continente con los residuos que generes durante tu visita.</p></div>
+<div><img class="care-icon" src="./assets/img/chi-frecuencia.png" alt="" width="48" height="48" align="left"><h3>Construcción sustentable</h3><p>Construimos los domos en armonía con el entorno del humedal. Sus ventanas triangulares dejan entrar la luz natural durante el día.</p></div></div>
 </div></section><hr class="rs"><section class="section" id="preguntas"><div class="wrap"><span class="eyebrow section-eyebrow">ANTES DE VENIR</span><h2>Preguntas frecuentes</h2><div class="faq-item" id="faq-llegar"><h3 class="faq-q"><span id="faq-q1">¿Cómo llego a Chi?</span><button type="button" aria-expanded="false" aria-controls="faq-a1" aria-labelledby="faq-q1"></button></h3><div class="faq-a" id="faq-a1"><div><div class="travel-info">
 <div data-b><div><p>Podés llegar en auto o en transporte público hasta la <strong>Estación Fluvial de Tigre</strong>. Si venís en auto, podés dejarlo en uno de los estacionamientos cercanos. Te recomendamos llegar <strong>15 minutos antes de la salida</strong>.</p></div></div>
 <div data-b><div><p>Desde allí, tenés dos opciones para llegar a Chi: viajar en lancha colectiva con El Jilguero o contratar una lancha taxi para un traslado privado.</p></div></div>
