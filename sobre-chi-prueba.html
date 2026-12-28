@@ -172,4 +172,14 @@
  };
  addEventListener('hashchange',openTravel);addEventListener('load',openTravel,{once:true});
 })();
+</script><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const nav=document.getElementById('mobile-menu'),toggle=document.querySelector('.menutoggle');
+ const store=document.createDocumentFragment();let timer;
+ const show=()=>{clearTimeout(timer);nav.append(store)};
+ const hide=()=>{if(toggle.getAttribute('aria-expanded')!=='true')store.append(...nav.childNodes)};
+ document.addEventListener('click',e=>{if(e.target.closest('.menutoggle'))show()},true);
+ new MutationObserver(()=>{clearTimeout(timer);if(toggle.getAttribute('aria-expanded')!=='true')timer=setTimeout(hide,600)}).observe(toggle,{attributes:true,attributeFilter:['aria-expanded']});
+ hide();
+});
 </script></body></html>
