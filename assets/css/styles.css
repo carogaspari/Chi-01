@@ -1415,3 +1415,6 @@ html body h2:not(dialog h2):not(footer h2){font-size:var(--section-heading-size)
  html body.internal .rental-hero section.lead>div{padding-block:0}
  html body.internal .rental-hero:has(+ #espacios) section.lead{padding-bottom:var(--sph)!important}
 }
+
+/* Sombra suave: solo fotos con margen alrededor (no hero, galería ni tarjetas) */
+.ca .ca-photo,.route-layout>img,img.inquiry-photo{box-shadow:0 10px 30px rgba(28,48,37,.12)}
