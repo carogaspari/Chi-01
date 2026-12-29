@@ -1450,3 +1450,8 @@ body .rental #espacios-grupo .cap-foot{margin:0;padding-top:20px;border-top:1px 
 
 /* Sombra de las tarjetas de capacidad */
 body .rental #espacios-grupo .cap li{box-shadow:0 5px 20px rgb(28 48 37 / 6%)}
+
+/* Franja de triángulos entre testimonios y contacto (Alquiler y Eventos), como en el inicio */
+html body.internal #testimonios + .chi-band{background-color:#f4f5ef}
+html body.internal #testimonios#testimonios:has(+ .chi-band){padding-bottom:var(--sph)}
+html body.internal #testimonios + .chi-band + #contacto#contacto{padding-top:var(--sph)}
