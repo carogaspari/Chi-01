@@ -1447,3 +1447,6 @@ body .rental #espacios-grupo .cap-foot{margin:0;padding-top:20px;border-top:1px 
  body .rental #espacios-grupo .cap-extra .pict img{width:28px;height:28px}
  body .rental #espacios-grupo .cap-extra .pict strong{font-size:17px}
 }
+
+/* Sombra de las tarjetas de capacidad */
+body .rental #espacios-grupo .cap li{box-shadow:0 5px 20px rgb(28 48 37 / 6%)}
