@@ -1369,22 +1369,49 @@ img {
   }
 }
 
-/* Mismo margen superior e inferior en todo el sitio: 40px + 40px entre secciones */
-:root{--chi-space:40px}
-.chi-home,.inner#experiencias,.about,.about#top{--chi-divider-gap:var(--chi-space);--about-gap:var(--chi-space)}
-body :is(main,div:where(.page-content),.rental) :is(.section,section.section,#espacios,#testimonios,#instagram,#llegar,#contacto,#preguntas,#sustentabilidad,section#domos,#actividades,#alimentacion,#terapias,#espacios-grupo,#opcionales,#consultas,#reservas,.quick-booking:not(dialog)){padding-block:var(--chi-space)}
-body section:is(#consultas,#contacto,#espacios,#testimonios,#reservas){padding-block:var(--chi-space)}
-body :is(#experiencias.section,#experiencias.inner,.inner){padding-top:var(--chi-space)}
-body #experiencias.section{padding-bottom:var(--chi-space)}
+/* Ritmo vertical: 100px desktop / 64px celular. Entre secciones con el mismo fondo, la mitad de cada lado (total 100/64). Bloques internos: 48/32 */
+:root{--sp:64px;--sph:32px;--blk:32px}
+@media(min-width:900px){:root{--sp:100px;--sph:50px;--blk:48px}}
+.chi-home,.inner#experiencias,.about,.about#top{--chi-divider-gap:var(--sph);--about-gap:var(--sp)}
+body :is(main,div:where(.page-content),.rental) :is(.section,section.section,#espacios,#testimonios,#instagram,#llegar,#contacto,#preguntas,#sustentabilidad,section#domos,#actividades,#alimentacion,#terapias,#espacios-grupo,#opcionales,#consultas,#reservas,.quick-booking:not(dialog)){padding-block:var(--sp)}
+body section:is(#consultas,#contacto,#espacios,#testimonios,#reservas){padding-block:var(--sp)}
+body #experiencias.section{padding-block:var(--sp)}
+body #experiencias.inner{padding-top:var(--sp)}
+body .welcome p{padding-block:var(--sp)}
+body .gallery-page main{padding-block:var(--sp)}
 body .inner.rental-hero{padding-top:0}
-body .inner#experiencias > #retiros{padding-block:0 var(--chi-space)}
-body .inner#experiencias > .chi-rule{padding-block:var(--chi-space)}
-body .rental .lead>div,body .lead>div,body.internal .internal .rental .lead,body .rental .lead,html body .rental section.lead{padding-block:var(--chi-space)!important}
-body .chi-home #espacios{padding-bottom:var(--chi-space)}
-body .welcome p{padding-block:var(--chi-space)}
-body .gallery-page main{padding-block:var(--chi-space)}
-/* Franjas decorativas: el mismo espacio arriba y abajo */
+html body .rental section.lead{padding-block:0!important}
+html body .rental section.lead>div{padding-block:var(--sp)}
+body .inner#experiencias .lead>div{padding-block:var(--blk)}
+body .inner#experiencias > .chi-rule{padding-block:var(--blk)}
+body .inner#experiencias > #chi-choices{padding-bottom:var(--sp)}
+/* Franjas decorativas: el espacio lo dan las secciones vecinas */
 .chi-home .chi-band.chi-band.chi-band,body .inner#experiencias > .chi-band.chi-band{margin-block:0!important;border-block:0!important}
-body .inner#experiencias > #chi-choices{padding-bottom:var(--chi-space)}
-body .inner#experiencias > #retiros{padding-block:var(--chi-space)}
-body .inner#experiencias > #pasados{padding-block:var(--chi-space)}
+/* Vecinas con el mismo fondo */
+html body.chi-home #espacios#espacios{padding-bottom:var(--sph)}
+html body.chi-home #encuentros#encuentros{padding-top:var(--sph)}
+html body.chi-home #testimonios#testimonios{padding-bottom:var(--sph)}
+html body.chi-home #instagram#instagram{padding-top:var(--sph)}
+html body .inner#experiencias > #retiros#retiros{padding-block:var(--sp) var(--sph)}
+html body .inner#experiencias > #pasados#pasados{padding-block:var(--sph) var(--sp)}
+html body.internal .rental:has(+ #espacios) > #opcionales#opcionales{padding-bottom:var(--sph)}
+html body.internal .rental:has(#opcionales) + #espacios#espacios{padding-top:var(--sph)}
+html body.internal .rental-hero:has(+ #espacios) .lead>div{padding-bottom:var(--sph)}
+html body.internal .rental-hero + #espacios#espacios{padding-top:var(--sph)}
+html body.internal #testimonios#testimonios:has(+ #contacto){padding-bottom:var(--sph)}
+html body.internal #testimonios + #contacto#contacto{padding-top:var(--sph)}
+html body.about #espacios#espacios{padding-bottom:var(--sph)}
+html body.about #sustentabilidad#sustentabilidad{padding-top:var(--sph)}
+
+/* Tamaños de títulos */
+:root{--section-heading-size:28px;--card-heading-size:20px}
+@media(min-width:900px){:root{--section-heading-size:36px}}
+html body h1:not(dialog h1){font-size:clamp(40px,5vw,64px)!important;line-height:1.15}
+html body .rental-hero h1:not(dialog h1){font-size:34px!important;line-height:1.2}
+@media(min-width:900px){html body .rental-hero h1:not(dialog h1){font-size:48px!important}}
+html body h2:not(dialog h2):not(footer h2){font-size:var(--section-heading-size)!important;line-height:1.2}
+@media(max-width:899px){
+ html body .rental-hero section.lead{padding-block:var(--sp)!important}
+ html body.internal .rental-hero section.lead>div{padding-block:0}
+ html body.internal .rental-hero:has(+ #espacios) section.lead{padding-bottom:var(--sph)!important}
+}
