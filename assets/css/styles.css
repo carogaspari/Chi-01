@@ -1477,3 +1477,30 @@ html body #espacios#espacios:has(+ .chi-band){padding-bottom:var(--sp)!important
 html body #testimonios#testimonios:has(+ .chi-band),html body #pasados#pasados:has(+ .chi-band){padding-bottom:calc(var(--sp) - 19px)!important}
 html body #espacios + .chi-band + section,html body #testimonios + .chi-band + section,html body #pasados + .chi-band + section{padding-top:var(--sp)!important}
 html body #espacios + .chi-band + hr + section{padding-top:var(--sp)!important}
+
+/* Programas: un solo botón para abrir y cerrar */
+html body .sup button.sup-open,html body .sup button.sup-close{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:10px;width:320px;max-width:100%;height:54px;padding:0 12px;border:1px solid var(--teal)!important;border-radius:6px;background:transparent;color:var(--teal)}
+html body .sup button.sup-open{margin:32px 0 16px}
+html body .sup button.sup-open:after,html body .sup button.sup-close:after{content:'+';margin:0;font:400 20px/1 Montserrat,sans-serif;letter-spacing:0}
+html body .sup button.sup-open[aria-expanded=true]:after,html body .sup button.sup-close:after{content:'×'}
+html body .sup button.sup-open + a.btn{margin-top:0}
+html body .sup .sup-actions{flex-direction:column;align-items:flex-start;gap:16px}
+html body .sup .sup-actions .btn{margin:0;width:320px;max-width:100%}
+html body .sup .sup-quote{margin-bottom:32px}
+/* X fija mientras se lee el programa */
+.sup-xbar{position:sticky;top:80px;z-index:5;height:0;display:flex;justify-content:flex-end}
+html body .sup .sup-xbar button.sup-x{flex:none;width:44px;height:44px;margin:8px 14px 0 0;padding:0;display:grid;place-items:center;border:1px solid var(--teal);border-radius:50%;background:#fff;color:var(--teal);font:400 24px/1 Montserrat,sans-serif;letter-spacing:0;box-shadow:0 5px 20px rgb(28 48 37 / 12%)}
+@media (max-width:899px){
+ html body .sup button.sup-open,html body .sup button.sup-close,html body .sup .sup-actions .btn,html body .sup button.sup-open + a.btn{width:100%}
+ /* 64 px entre la foto de una experiencia y la siguiente */
+ html body #experiencias .lead.detail:not(#jornada-detox){padding-top:32px!important}
+}
+@media (min-width:900px){html body .sup button.sup-open + a.btn{width:320px}}
+html body .sup .sup-xbar button.sup-x span{font-size:30px;line-height:1}
+html body .sup .btn{min-height:54px}
+
+/* Celular: botones con fondo o borde a todo el ancho */
+@media (max-width:899px){
+ html body :is(a.btn,a.tertiary-cta,a.route-cta,.send-inquiry,#encuentros .meeting-description a.textlink):not(dialog *,header *,nav *,footer *){width:100%!important;max-width:100%!important;box-sizing:border-box;justify-content:center;text-align:center;margin-inline:0}
+}
+@media (max-width:899px){html body .rental-hero .lead a.btn:not(#_){width:calc(100% - 48px)!important;margin-inline:24px!important}}
