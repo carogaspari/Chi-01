@@ -1504,3 +1504,17 @@ html body .sup .btn{min-height:54px}
  html body :is(a.btn,a.tertiary-cta,a.route-cta,.send-inquiry,#encuentros .meeting-description a.textlink):not(dialog *,header *,nav *,footer *){width:100%!important;max-width:100%!important;box-sizing:border-box;justify-content:center;text-align:center;margin-inline:0}
 }
 @media (max-width:899px){html body .rental-hero .lead a.btn:not(#_){width:calc(100% - 48px)!important;margin-inline:24px!important}}
+
+/* Desktop: texto del encabezado en las páginas de alquiler y eventos */
+@media (min-width:900px){html body .rental-hero .lead p{font-size:18px!important}}
+
+/* Escala tipográfica */
+:root{--t-destacado:20px;--t-principal:16px;--t-cuerpo:16px;--t-corta:14px;--t-aux:13px;--t-sub:16px;--t-eyebrow:14px}
+@media (min-width:900px){:root{--t-destacado:22px;--t-principal:18px;--t-sub:18px}}
+html body:not(#_):not(#__):not(#___) :is(.route li p,.inner p,p.quiet,.travel-info p,.travel-info li,.travel-info strong,.sup-row p,.pict p,p.qb-intro,.chi-options p,dialog p){font-size:var(--t-cuerpo)!important}
+html body:not(#_):not(#__):not(#___) :is(.lead p,.rental-hero .lead p,.meeting-description p.quiet,.sectionhead p.quiet,.inquiry-heading p.quiet){font-size:var(--t-principal)!important}
+html body:not(#_):not(#__):not(#___) :is(.ca-note p,.ca-note p span,p.sup-quote,.sup p.sup-quote){font-size:var(--t-destacado)!important}
+html body:not(#_):not(#__):not(#___) :is(figcaption,p.cap-note,.ca-card span,.cf-brand p,.cf-brand address,.qb-meal-choice span,.metadata span,p.qb-food-copy){font-size:var(--t-corta)!important}
+html body:not(#_):not(#__):not(#___) :is(.qb-legend span,p.cf-legal,.qb-error,.qb-step small){font-size:var(--t-aux)!important}
+html body:not(#_):not(#__):not(#___) :is(.faq summary,summary.faq,.wrap details>summary,.sup .sup-row strong,.sup .sup-row b,.pict strong){font-size:var(--t-sub)!important}
+html body:not(#_):not(#__):not(#___) .eyebrow{font-size:var(--t-eyebrow)!important}
