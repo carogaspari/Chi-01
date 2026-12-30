@@ -502,7 +502,7 @@ const steps=[...document.querySelectorAll('#llegar .route-steps > details')];
 for(const step of steps){
  const heading=step.querySelector('summary');
  heading.addEventListener('click',event=>{
-  if(!matchMedia('(max-width:899px)').matches || step.open)return;
+  if(step.open)return;
   event.preventDefault();
   for(const other of steps)if(other!==step)other.open=false;
   step.open=true;
@@ -1027,7 +1027,7 @@ if(document.querySelector('#contact-form')){
   send.classList.add('send-whatsapp');
   const note=document.createElement('p');
   note.className='quiet';
-  note.textContent='Se abrirá WhatsApp con tu consulta lista para enviar. Revisala y tocá Enviar para que llegue a Chi.';
+  note.textContent='Se abrirá WhatsApp con tu consulta lista para enviar. Revisala y tocá Enviar para que llegue a CHI.';
   send.parentElement.before(note);
  }
  form.addEventListener('submit',async event=>{
@@ -1037,7 +1037,7 @@ if(document.querySelector('#contact-form')){
   if(busy)return;
   if(organizer||!endpoint){
    const data=new FormData(form);
-   const lines=[!organizer?'Hola, quiero hacer una consulta a Chi.':company?'Hola, quiero solicitar una propuesta para un evento corporativo en Chi.':'Hola, quiero consultar disponibilidad para organizar un retiro en Chi.'];
+   const lines=[!organizer?'Hola, quiero hacer una consulta a CHI.':company?'Hola, quiero solicitar una propuesta para un evento corporativo en CHI.':'Hola, quiero consultar disponibilidad para organizar un retiro en CHI.'];
    for(const [key,label] of Object.entries({name:'Nombre',...(!organizer?{intent:'Motivo',activity:'Experiencia',retreat:'Retiro',arrival:'Llegada',departure:'Salida',duration:'Duración'}:{}),company:'Empresa',email:'Email',phone:'WhatsApp',date:'Fecha tentativa',participants:'Participantes',meals:'Alimentación',message:'Mensaje'})){
     const value=data.get(key)?.trim();
     if(value)lines.push(label+': '+value);
@@ -1280,3 +1280,17 @@ if(document.querySelector('.hero-film')){
   group('.inquiry-panel,.inquiry-photo',0,100);
 })();
 
+
+// Acordeones: al abrir una respuesta, que quede dentro de la pantalla
+document.addEventListener('click',event=>{
+ const trigger=event.target.closest('summary,.faq-item button');
+ if(!trigger||trigger.closest('#llegar .route-steps,header,nav,footer,dialog'))return;
+ const item=trigger.closest('.faq-item,details');
+ setTimeout(()=>{
+  if(!item||!(item.open||item.classList.contains('open')))return;
+  const top=(document.querySelector('.topbar')?.offsetHeight||0)+12;
+  const rect=item.getBoundingClientRect(),bottom=window.visualViewport?.height||innerHeight;
+  const move=rect.top<top?rect.top-top:rect.bottom>bottom-12?Math.min(rect.bottom-bottom+12,rect.top-top):0;
+  if(move)scrollBy({top:move,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ },350);
+});
