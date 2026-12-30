@@ -1455,3 +1455,25 @@ body .rental #espacios-grupo .cap li{box-shadow:0 5px 20px rgb(28 48 37 / 6%)}
 html body.internal #testimonios + .chi-band{background-color:#f4f5ef}
 html body.internal #testimonios#testimonios:has(+ .chi-band){padding-bottom:var(--sph)}
 html body.internal #testimonios + .chi-band + #contacto#contacto{padding-top:var(--sph)}
+
+/* Puntos iguales en todos los carruseles (modelo: "Elegí cómo vivir CHI") */
+html body .space-dots{gap:2px}
+html body .space-dots button{flex:0 1 44px;width:44px;min-width:24px;height:44px;min-height:44px;padding:0;display:grid;place-items:center;background:transparent;border:0;cursor:pointer}
+html body .space-dots button:after{content:'';width:6px;height:6px;border-radius:20px;background:#a5b1aa;transition:width .2s,background .2s}
+html body .space-dots button[aria-current=true]:after{width:20px;border-radius:20px;background:#256b69}
+
+/* Sin recuadro de foco en los títulos */
+h1:focus,h2:focus,h3:focus,h1:focus-visible,h2:focus-visible,h3:focus-visible{outline:none!important}
+
+/* Logo del mismo tamaño en Sobre CHI */
+body.about .topbar:not(.is-scrolled) .logo img{height:42px}
+
+/* Recuadro de la misión: margen parejo en celular */
+@media (max-width:899px){body .ca .ca-mission{padding:16px 24px}}
+
+/* Franjas de triángulos: mismo aire visible arriba y abajo (64 px celular, 100 px desktop).
+   Si antes de la franja hay puntos, se descuentan 19 px de su área táctil invisible. */
+html body #espacios#espacios:has(+ .chi-band){padding-bottom:var(--sp)!important}
+html body #testimonios#testimonios:has(+ .chi-band),html body #pasados#pasados:has(+ .chi-band){padding-bottom:calc(var(--sp) - 19px)!important}
+html body #espacios + .chi-band + section,html body #testimonios + .chi-band + section,html body #pasados + .chi-band + section{padding-top:var(--sp)!important}
+html body #espacios + .chi-band + hr + section{padding-top:var(--sp)!important}
