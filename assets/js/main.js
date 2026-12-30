@@ -715,6 +715,13 @@ document.querySelectorAll('.sup').forEach(section => {
   }
   toggle.addEventListener('click', () => show(panel.hidden));
   close.addEventListener('click', () => show(false));
+  const x = panel.querySelector('.sup-x');
+  if (x) {
+    x.addEventListener('click', () => show(false));
+    const place = () => x.parentElement.style.top = document.querySelector('.topbar').offsetHeight + 10 + 'px';
+    toggle.addEventListener('click', place);
+    addEventListener('scroll', () => { if (!panel.hidden) place(); }, {passive:true});
+  }
   panel.addEventListener('keydown', e => {
     if (e.key === 'Escape') show(false);
   });
