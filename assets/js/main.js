@@ -171,6 +171,31 @@ for(const rail of document.querySelectorAll('.track,.space-strip,.quotes')){
 ;
 /* quick-booking-config */
 window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' };
+window.CHIRequestId=()=>window.crypto?.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(16).slice(2);
+/* Guarda en la planilla. Devuelve true si además salió el email. */
+window.CHISend=async payload=>{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
+  try{
+    const response=await fetch(window.CHI_BOOKING_CONFIG.contact,{method:'POST',body:JSON.stringify(payload),keepalive:true,signal:controller.signal});
+    const result=await response.json();
+    if(!response.ok||result.saved!==true||result.id!==payload.id)throw Error();
+    return result.mailed===true;
+  }finally{clearTimeout(timeout)}
+};
+window.CHIThanks=mailed=>!window.CHI_BOOKING_CONFIG.contact?'Para que recibamos tu consulta, tocá Enviar en WhatsApp.':
+  'Recibimos tu consulta.'+(mailed?' Te enviamos un email de confirmación.':'')+' En breve nos pondremos en contacto con vos.';
+document.addEventListener('click',event=>{
+  if(!event.target.closest('.qb-privacy-link'))return;
+  let box=document.getElementById('privacy');
+  if(!box){
+    box=document.createElement('dialog');box.id='privacy';
+    box.innerHTML='<div class="inside"><div class="dialogtop"><h2 class="dialogtitle">Privacidad</h2><button class="close" data-close aria-label="Cerrar">×</button></div><p></p></div>';
+    document.body.append(box);
+  }
+  box.querySelector('p').textContent='Usamos los datos que nos compartís para responder a tu consulta.'+(window.CHI_BOOKING_CONFIG.contact?' Se registra en una hoja de Google Sheets de CHI.':' La consulta se envía por WhatsApp.');
+  box.querySelector('[data-close]').onclick=()=>box.close();
+  box.hidden=false;box.removeAttribute('aria-hidden');box.showModal();
+});
 
 
 ;
@@ -195,7 +220,8 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
   const dialog=get('chi-quick-booking')||get('reservas'),grid=get('qb-days'),consult=get('qb-consult');
   const adults=get('qb-adults'),children=get('qb-children'),dateToggle=get('qb-dates-toggle');
   const mealInputs=[...dialog.querySelectorAll('input[name="qb-meal"]')];
-  const interest=get('qb-interest');
+  const email=get('qb-email'),accept=get('qb-privacy');
+  const validEmail=()=>/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(email.value.trim());
   const kind=()=>selector?.value||(last>first?'stay':'day');
   let first='',last='',phase='start',opener=null,attempted=false;
   let viewed=today.slice(0,7)+'-01';
@@ -211,7 +237,7 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
   const dateValid=()=>phase==='complete'&&inventory.selection(first,last,availabilityCount());
   const selectionValid=()=>!!first&&phase==='complete'&&validGuests()&&inventory.selection(first,last,count());
   function message(){
-    if(!optionalMeals())return ['Hola, quiero consultar disponibilidad en CHI.', 'Nombre: '+person.value.trim(),
+    if(!optionalMeals())return ['Hola, quiero consultar disponibilidad en CHI.', 'Nombre: '+person.value.trim(), 'Email: '+email.value.trim(),
       'Experiencia: '+label(), 'Fecha tentativa: '+fullDate(first),
       ...(premium()?['Regreso: '+fullDate(last)]:[]),
       'Adultos: '+adults.value,'Niños: '+children.value,'Total de personas: '+count()].join('\n');
@@ -222,7 +248,7 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
       kind==='day'?`Fecha: ${fullDate(first)}.`:`Llegada: ${fullDate(first)}.`,
       ...(kind==='stay'?[`Salida: ${fullDate(last)}.`]:[]),
       `Adultos: ${adults.value}.`,`Niños: ${children.value}.`,`Total de personas: ${count()}.`,
-      ...(interest?.value.trim()?['Actividad de interés: '+interest.value.trim()]:[]),
+      'Email: '+email.value.trim()+'.',
       `Alimentación: ${mealLabel()}.`,
       '¿Me cuentan la disponibilidad y las opciones para mi visita?'].join('\n');
   }
@@ -233,6 +259,8 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
     if(!validGuests())return 'guests';
     if(!dateValid())return 'dates';
     if(!validName())return 'name';
+    if(!validEmail())return 'email';
+    if(!accept.checked)return 'privacy';
     return '';
   }
   function renderSummary(){
@@ -240,7 +268,7 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
     if(selector)get('kind-copy').textContent=stay?'Con noche en domo compartido, sonoterapia nocturna y yoga por la mañana.':'Por el día, sin alojamiento.';
     dateToggle.textContent=!selector?'Elegí tus fechas':stay?(phase==='end'?'Elegí tu fecha de salida':'Elegí llegada y salida'):'Elegí el día de tu visita';
     get('qb-meal-section').hidden=!optionalMeals();
-    if(selector)get('qb-name-step').textContent=optionalMeals()?'5':'4';
+    if(selector){get('qb-name-step').textContent=optionalMeals()?'5':'4';get('qb-email-step').textContent=optionalMeals()?'6':'5';}
     if(!optionalMeals()){
       get('kind-copy').textContent= premium()?'2 días y 1 noche · Dharmawave. El regreso es al día siguiente.':kind()==='caballos'?'Encuentro con caballos en el humedal.':'1 día · Dharmawave · Almuerzo incluido.';
       if(premium())dateToggle.textContent='Elegí la fecha de llegada';
@@ -272,7 +300,10 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
     summary.textContent=valid?(A.inferKind(first,last)==='day'?'1 jornada':`${nights()} ${nights()===1?'noche':'noches'}`)+` · ${count()} ${count()===1?'persona':'personas'} · ${mealSummary()}`:'';
     if(selector&&valid)summary.textContent=label()+'\n'+fullDate(first)+(overnight()?' — '+fullDate(last):'')+
       ' · '+count()+(count()===1?' persona':' personas')+(optionalMeals()?' · '+mealSummary():'');
-    const ready=valid && validName();
+    const ready=valid && validName() && validEmail() && accept.checked;
+    get('qb-email-error').hidden=!(attempted&&invalid==='email');
+    email.setAttribute('aria-invalid',String(!get('qb-email-error').hidden));
+    get('qb-privacy-error').hidden=!(attempted&&invalid==='privacy');
     {
       const error=get('qb-name-error');
       error.hidden=!(attempted && invalid==='name');
@@ -361,10 +392,42 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
     if(invalid==='dates'){scrollToSection('qb-date-step',dateToggle);return;}
     if(invalid==='guests'){scrollToSection('qb-guests-section',adults);return;}
     if(invalid==='name'){scrollToSection(selector?'qb-name-step':'qb-name',person);return;}
-    person.setCustomValidity(validName()?'':'Ingresá tu nombre.');
-    if(!person.reportValidity())return;
-    if(selectionValid()&&consult.dataset.whatsappUrl)window.open(consult.dataset.whatsappUrl,'_blank','noopener,noreferrer');
+    if(invalid==='email'){scrollToSection(selector?'qb-email-step':'qb-email',email);return;}
+    if(invalid==='privacy'){scrollToSection(selector?'qb-email-step':'qb-privacy',accept);return;}
+    if(selectionValid()&&consult.dataset.whatsappUrl){
+      window.open(consult.dataset.whatsappUrl,'_blank','noopener,noreferrer');
+      sendBooking();
+    }
   };
+  const card=consult.closest('.qb-card');
+  const done=document.createElement('div');done.className='qb-thanks';done.hidden=true;done.tabIndex=-1;
+  done.innerHTML='<img src="./assets/img/chi-section-flower.svg" width="48" height="48" alt=""><h3>¡Gracias por escribirnos!</h3><p></p><p class="field-error" role="alert" hidden></p><button type="button" class="textlink">HACER OTRA CONSULTA →</button>';
+  card.append(done);
+  let sending=null;
+  function showForm(){card.classList.remove('is-sent');done.hidden=true;}
+  function resetBooking(){
+    person.value='';email.value='';accept.checked=false;adults.value='0';children.value='0';sending=null;
+    showForm();resetDates();
+  }
+  async function sendBooking(){
+    const data={origin:location.pathname.split('/').pop()||'index.html',form:'Reserva',name:person.value.trim(),email:email.value.trim(),
+      activity:selector?label():'',arrival:first,departure:last===first?'':last,adults:adults.value,children:children.value,
+      meals:optionalMeals()?mealLabel():'',privacy:'on'};
+    const snapshot=JSON.stringify(data);
+    if(sending?.snapshot!==snapshot)sending={snapshot,id:window.CHIRequestId()};
+    const text=done.querySelector('p'),error=done.querySelector('.field-error');
+    error.hidden=true;card.classList.add('is-sent');done.hidden=false;
+    text.textContent=window.CHI_BOOKING_CONFIG.contact?'Estamos registrando tu consulta…':window.CHIThanks();
+    done.focus({preventScroll:true});done.scrollIntoView({block:'center'});
+    if(!window.CHI_BOOKING_CONFIG.contact)return;
+    try{text.textContent=window.CHIThanks(await window.CHISend({id:sending.id,...data}));}
+    catch{text.textContent='';error.textContent='No pudimos registrar tu consulta. Para que la recibamos, tocá Enviar en WhatsApp.';error.hidden=false;}
+  }
+  done.querySelector('button').onclick=resetBooking;
+  email.addEventListener('input',renderSummary);
+  accept.addEventListener('change',renderSummary);
+  window.addEventListener('pageshow',event=>{if(event.persisted)resetBooking();});
+  dialog.addEventListener('close',()=>{if(!done.hidden)resetBooking();});
   grid.addEventListener('pointerleave',()=>paintRange());
   grid.addEventListener('focusout',()=>requestAnimationFrame(()=>{if(!grid.contains(document.activeElement))paintRange();}));
   for(const [id,difference]of[['qb-prev',-1],['qb-next',1]])get(id).onclick=()=>{const d=new Date(A.parse(viewed));viewed=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+difference,1)).toISOString().slice(0,10);renderCalendar();};
@@ -372,7 +435,6 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
   for(const [id,input,step,minimum]of[['qb-adults-minus',adults,-1,Number(adults.min)],['qb-adults-plus',adults,1,1],['qb-children-minus',children,-1,0],['qb-children-plus',children,1,0]])get(id).onclick=()=>{input.value=String(Math.max(minimum,(Number(input.value)||0)+step));render();};
   for(const input of[adults,children]){input.addEventListener('input',render);input.addEventListener('change',render);}
   person.addEventListener('input',renderSummary);
-  interest?.addEventListener('input',renderSummary);
   for(const input of mealInputs)input.addEventListener('change',renderSummary);
   if(get('hero-reserve'))get('hero-reserve').onclick=event=>openBooking(event.currentTarget);
   document.querySelectorAll('[data-book]').forEach(button=>button.onclick=()=>openBooking(button));
@@ -398,8 +460,7 @@ window.CHI_BOOKING_CONFIG = { agenda:'', contact:'', whatsapp: '5491164837551' }
   if(selector && requested && Array.from(selector.options).some(option=>option.value===requested)){
     selector.value=requested;
   }
-  if(interest&&['stay','day'].includes(requested)){
-    interest.value=requested==='stay'?'Estadía Detox':'Jornada Detox';
+  if(!selector&&['stay','day'].includes(requested)){
     openBooking(get('hero-reserve')||get('nav-reserve'));
     history.replaceState(null,'',location.pathname);
   }
@@ -1042,36 +1103,35 @@ if(document.querySelector('#contact-form')){
   const invalid=fields.filter(el=>!check(el));
   if(invalid.length){invalid[0].focus();return}
   if(busy)return;
-  if(organizer||!endpoint){
-   const data=new FormData(form);
-   const lines=[!organizer?'Hola, quiero hacer una consulta a CHI.':company?'Hola, quiero solicitar una propuesta para un evento corporativo en CHI.':'Hola, quiero consultar disponibilidad para organizar un retiro en CHI.'];
-   for(const [key,label] of Object.entries({name:'Nombre',...(!organizer?{intent:'Motivo',activity:'Experiencia',retreat:'Retiro',arrival:'Llegada',departure:'Salida',duration:'Duración'}:{}),company:'Empresa',email:'Email',phone:'WhatsApp',date:'Fecha tentativa',participants:'Participantes',meals:'Alimentación',message:'Mensaje'})){
+  const data=new FormData(form);
+  const lines=[!organizer?'Hola, quiero hacer una consulta a CHI.':company?'Hola, quiero solicitar una propuesta para un evento corporativo en CHI.':'Hola, quiero consultar disponibilidad para organizar un retiro en CHI.'];
+  for(const [key,label] of Object.entries({name:'Nombre',...(!organizer?{intent:'Motivo',activity:'Experiencia',retreat:'Retiro',arrival:'Llegada',departure:'Salida',duration:'Duración'}:{}),company:'Empresa',email:'Email',phone:'WhatsApp',date:'Fecha tentativa',participants:'Participantes',meals:'Alimentación',message:'Mensaje'})){
     const value=data.get(key)?.trim();
     if(value)lines.push(label+': '+value);
-   }
-   const url=new URL('https://wa.me/'+window.CHI_BOOKING_CONFIG.whatsapp);
-   url.searchParams.set('text',lines.join('\n'));
-   window.open(url.href,'_blank','noopener,noreferrer');
-   return;
   }
+  const url=new URL('https://wa.me/'+window.CHI_BOOKING_CONFIG.whatsapp);
+  url.searchParams.set('text',lines.join('\n'));
+  window.open(url.href,'_blank','noopener,noreferrer');
   err.hidden=true;
-  const fieldsData=Object.fromEntries(new FormData(form));
-  const snapshot=JSON.stringify(fieldsData);
-  if(snapshot!==previous){requestId=crypto.randomUUID();previous=snapshot}
-  busy=true;send.disabled=true;form.setAttribute('aria-busy','true');
-  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000);
-  try{
-    const response=await fetch(endpoint,{method:'POST',body:JSON.stringify({id:requestId,...fieldsData}),signal:controller.signal});
-    const result=await response.json();
-    if(!response.ok||result.saved!==true||result.id!==requestId)throw Error();
-    previous='';
-  }catch{
-    err.textContent='No pudimos confirmar el envío. Tus datos siguen acá. Volvé a intentarlo.';err.hidden=false;return;
-  }finally{clearTimeout(timeout);busy=false;send.disabled=false;form.removeAttribute('aria-busy')}
+  let mailed=false;
+  if(endpoint){
+    const fieldsData={origin:location.pathname.split('/').pop()||'index.html',form:!organizer?'Consulta':company?'Evento corporativo':'Retiro',...Object.fromEntries(data)};
+    const snapshot=JSON.stringify(fieldsData);
+    if(snapshot!==previous){requestId=window.CHIRequestId();previous=snapshot}
+    busy=true;send.disabled=true;form.setAttribute('aria-busy','true');
+    try{
+      mailed=await window.CHISend({id:requestId,...fieldsData});
+      previous='';
+    }catch{
+      err.textContent='No pudimos registrar tu consulta. Para que la recibamos, tocá Enviar en WhatsApp.';err.hidden=false;return;
+    }finally{busy=false;send.disabled=false;form.removeAttribute('aria-busy')}
+  }
   form.reset();fields.forEach(el=>{delete el.dataset.iso;renderError(el,'')});intent.selectedIndex=0;adapt();
+  thanks.querySelector('p').textContent=window.CHIThanks(mailed);
   form.hidden=true;thanks.hidden=false;thanks.removeAttribute("aria-hidden");thanks.focus({preventScroll:true});
   thanks.scrollIntoView({block:'nearest'});
  });
+ window.addEventListener('pageshow',event=>{if(event.persisted){form.reset();form.hidden=false;thanks.hidden=true;thanks.setAttribute('aria-hidden','true');adapt()}});
  get('again').onclick=()=>{thanks.hidden=true;thanks.setAttribute("aria-hidden","true");form.hidden=false;get('name').focus()};
  if(get('wa'))get('wa').onclick=()=>window.open('https://wa.me/'+window.CHI_BOOKING_CONFIG.whatsapp,'_blank','noopener,noreferrer');
 })();
