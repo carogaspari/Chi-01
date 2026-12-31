@@ -1532,3 +1532,4 @@ html body:not(#_):not(#__):not(#___) .eyebrow{font-size:var(--t-eyebrow)!importa
 .qb-thanks p{margin:0;line-height:1.6}
 html body:not(#_):not(#__) .qb-permission :is(label,button){display:inline;margin:0;text-transform:none!important;letter-spacing:normal!important;font-size:14px!important;font-weight:400!important;line-height:1.55;min-height:0;white-space:normal!important}
 html body:not(#_):not(#__) .qb-permission button{text-decoration:underline}
+html body:not(#_):not(#__) .qb-permission input{width:18px!important;height:18px!important;min-height:18px!important;margin:2px 0 0!important;padding:0!important}
